@@ -8,14 +8,14 @@
   <title>Реєстр кампаній — Індекс прозорості</title>
   <meta name="description" content="Благодійні кампанії українських компаній, які двоє людей оцінюють за 15 питаннями, щоб перевірити точність системи.">
   <meta name="robots" content="noindex, noai, noimageai">
-  <meta name="theme-color" content="#eaf1fa">
+  <meta name="theme-color" content="#143590">
   <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Індекс прозорості">
   <meta property="og:title" content="Реєстр кампаній — Індекс прозорості"><meta property="og:description" content="Благодійні кампанії українських компаній, які двоє людей оцінюють за 15 питаннями, щоб перевірити точність системи.">
   <meta property="og:image" content="https://sazexs888.github.io/prozorist/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/prozorist/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/prozorist/icon-192.png"><link rel="manifest" href="/prozorist/manifest.webmanifest">
   <link rel="preload" href="/prozorist/fonts/fixel-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/prozorist/theme.js?v=ab4bbdca"></script>
-  <link rel="stylesheet" href="/prozorist/styles.css?v=ab4bbdca">
+  <script src="/prozorist/theme.js?v=a9e43abf"></script>
+  <link rel="stylesheet" href="/prozorist/styles.css?v=a9e43abf">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
@@ -26,21 +26,21 @@
 </div></header>
 <main id="main">
 <noscript><p class="wrap" style="padding-top:16px;padding-bottom:16px"><b>Для роботи сайту потрібен JavaScript.</b> Увімкніть його в налаштуваннях браузера.</p></noscript>
-<div class="page-head with-pic"><div class="shot"><picture><source type="image/avif" srcset="/prozorist/photos/sorting-640.avif 640w, /prozorist/photos/sorting-1200.avif 1200w" sizes="46vw"><img src="/prozorist/photos/sorting-1200.webp" srcset="/prozorist/photos/sorting-640.webp 640w, /prozorist/photos/sorting-1200.webp 1200w" sizes="46vw" width="1200" height="800" alt="Волонтери сортують речі для допомоги" ></picture></div><div class="wrap"><h1>Реєстр еталонних кампаній</h1><p class="lead">Сорок українських благодійних кампаній, за якими перевіряють точність системи. Кожну незалежно оцінюють двоє людей, а потім їхній бал порівнюють із балом системи.</p></div></div>
+<div class="page-head with-pic"><div class="shot"><picture><source type="image/avif" srcset="/prozorist/photos/nets-640.avif 640w, /prozorist/photos/nets-1200.avif 1200w" sizes="46vw"><img src="/prozorist/photos/nets-1200.webp" srcset="/prozorist/photos/nets-640.webp 640w, /prozorist/photos/nets-1200.webp 1200w" sizes="46vw" width="1200" height="882" alt="Студенти плетуть маскувальну сітку в майстерні"></picture><a class="credit" href="https://commons.wikimedia.org/wiki/File:Students_from_Khmelnytskyi_help_the_Ukrainian_military,_2024-01-12_(02).jpg" target="_blank" rel="noopener noreferrer">Фото: Національна поліція України, CC BY 4.0</a></div><div class="wrap"><h1>Кампанії, на яких ми перевіряємо систему</h1><p class="lead">Сорок благодійних кампаній українських компаній. Кожну незалежно оцінять двоє людей. Потім їхній бал порівняють із балом системи, і стане видно, наскільки вона точна.</p></div></div>
 <div class="wrap" id="body" data-wait>
-  <div class="card" id="empty" hidden><h2>Оцінювання ще не проведено</h2><p>Нижче — перелік кампаній. Бали людей і системи з’являться тут після дослідження.</p></div>
+  <section class="stage" id="empty" hidden><div><h2>Люди оцінили <span id="doneCount">0 із 40</span></h2><p>Поки оцінювання триває, балів системи тут немає: інакше вони вплинули б на думку людей. Коли обидва закінчать, біля кожної кампанії з’являться два бали.</p></div><div class="bar" aria-hidden="true"><i id="doneBar"></i></div></section>
   <div class="stats" id="stats" hidden></div>
   <section class="card" id="chartCard" hidden><h2>Люди й система</h2><p class="note">Кожна точка — одна кампанія. Чим ближче вона до пунктиру, тим точніше система повторила оцінку людей.</p><svg class="plot" id="plot" viewBox="0 0 420 400" role="img" aria-label="Діаграма: бал людей і бал системи для кожної кампанії"></svg></section>
   <section class="card" id="detail" hidden><h2 id="dTitle" tabindex="-1"></h2><p class="muted" id="dMeta"></p><div id="dRows"></div><button class="btn ghost" type="button" id="close" style="margin-top:18px">Закрити</button></section>
   <section class="card">
-    <div class="filters"><div><label for="find">Пошук</label><input id="find" type="search" placeholder="компанія або кампанія"></div><div><label for="sector">Галузь</label><select id="sector"><option value="">усі</option></select></div><div><label for="sort">Порядок</label><select id="sort"><option value="ip">за балом</option><option value="diff">за розбіжністю</option><option value="name">за назвою</option></select></div></div>
+    <div class="filters"><div class="chips" id="groups" role="group" aria-label="Галузь"></div><div><label for="find">Пошук</label><input id="find" type="search" placeholder="компанія або кампанія"></div><div id="sortBox"><label for="sort">Порядок</label><select id="sort"><option value="ip">за балом</option><option value="diff">за розбіжністю</option><option value="name">за назвою</option></select></div></div>
     <p class="note" role="status" id="count"></p>
     <ul class="list" id="rows"></ul>
   </section>
   <p class="note">Наявність компанії в переліку не є оцінкою її діяльності.</p>
 </div>
 </main>
-<footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><a href="/prozorist/method#corrections">Знайшли помилку?</a></div></footer>
-<script type="module" src="/prozorist/registry.js?v=ab4bbdca"></script>
+<footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><span class="links"><a href="/prozorist/method#photos">Автори фото</a><a href="/prozorist/method#corrections">Знайшли помилку?</a></span></div></footer>
+<script type="module" src="/prozorist/registry.js?v=a9e43abf"></script>
 </body>
 </html>

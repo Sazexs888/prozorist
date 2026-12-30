@@ -1,9 +1,9 @@
-import {weights, penalties} from './scoring.js?v=ab4bbdca';
+import {weights, penalties} from './scoring.js?v=a9e43abf';
 const $ = id => document.getElementById(id);
 const el = (t, x, cls) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (cls) e.className = cls; return e; };
 const row = cells => { const tr = el('tr'); cells.forEach((c, i) => tr.append(el('td', c, i ? 'n' : undefined))); return tr; };
 const n = x => String(x).replace('.', ',');
-const m = await fetch('/prozorist/method.json?v=ab4bbdca').then(r => r.json()).catch(e => { $('body').removeAttribute('data-wait'); throw e; });
+const m = await fetch('/prozorist/method.json?v=a9e43abf').then(r => r.json()).catch(e => { $('body').removeAttribute('data-wait'); throw e; });
 const w = weights(m), p = penalties(m);
 $('cap').textContent = m.cap_without_evidence; $('pf').textContent = m.penalty_factor;
 $('w').append(...m.criteria.map(c => row([`${c.id}. ${c.name}`, n(c.survey_mean.toFixed(2)), n(w[c.id].toFixed(3))])));

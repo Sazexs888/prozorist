@@ -1,11 +1,15 @@
-import {score} from './scoring.js?v=ab4bbdca';
+import {score} from './scoring.js?v=a9e43abf';
 const $ = id => document.getElementById(id);
 const el = (t, x, cls) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (cls) e.className = cls; return e; };
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(); return r.json(); });
 const num = x => x.toFixed(1).replace('.', ',');
 
+// Галузі з таблиці зведено до кількох груп, щоб їх можна було перемикати кнопками.
+const GROUPS = [['Магазини', /^(рітейл|e-commerce|дитячі|побутові)/], ['Мода й краса', /^(мода|косметика)/], ['Їжа й напої', /^(їжа|напої|алкогольні|HoReCa)/]], OTHER = 'Послуги';
+const groupOf = s => (GROUPS.find(g => g[1].test(s)) || [OTHER])[0];
+
 try {
-  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=ab4bbdca', '/prozorist/data/benchmark.json?v=ab4bbdca', '/prozorist/data/campaigns.json?v=ab4bbdca'].map(get));
+  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=a9e43abf', '/prozorist/data/benchmark.json?v=a9e43abf', '/prozorist/data/campaigns.json?v=a9e43abf'].map(get));
   start(m, data.campaigns.length ? data.campaigns : plan.campaigns, data.campaigns.length > 0);
 } catch { $('count').textContent = 'Не вдалося завантажити реєстр. Оновіть сторінку.'; }
 $('body').removeAttribute('data-wait');
@@ -16,25 +20,30 @@ function start(m, campaigns, ready) {
     const ans = Object.fromEntries(c.answers_final.map((v, i) => [i + 1, v])), h = score(m, ans, {...c.flags_final, no_amount: ans[1] === 0});
     return {...c, ans, human: h.score, level: h.level, diff: typeof c.ai_score === 'number' ? Math.abs(c.ai_score - h.score) : null};
   });
-  for (const s of [...new Set(rows.map(r => r.sector))].sort((a, b) => a.localeCompare(b, 'uk'))) { const o = el('option', s); o.value = s; $('sector').append(o); }
-  $('empty').hidden = ready;
-  if (!ready) { $('sort').value = 'name'; for (const o of $('sort').options) o.disabled = o.value !== 'name'; }
-  else summary(rows);
+  let group = '';
+  const counts = rows.reduce((n, r) => ({...n, [groupOf(r.sector)]: (n[groupOf(r.sector)] || 0) + 1}), {});
+  $('groups').replaceChildren(...['', ...GROUPS.map(g => g[0]), OTHER].filter(g => !g || counts[g]).map(g => {
+    const b = el('button', g || 'Усі'); b.type = 'button'; b.append(el('span', String(g ? counts[g] : rows.length))); b.setAttribute('aria-pressed', String(!g));
+    b.addEventListener('click', () => { group = g; for (const x of $('groups').children) x.setAttribute('aria-pressed', String(x === b)); draw(); }); return b;
+  }));
+  $('empty').hidden = ready; $('sortBox').hidden = !ready;
+  if (ready) summary(rows); else { $('sort').value = 'name'; $('doneCount').textContent = `0 із ${rows.length}`; $('doneBar').style.width = '0'; }
 
   function draw() {
     const word = $('find').value.trim().toLowerCase(), k = $('sort').value;
-    const list = rows.filter(r => (!$('sector').value || r.sector === $('sector').value) && `${r.company} ${r.campaign}`.toLowerCase().includes(word));
+    const list = rows.filter(r => (!group || groupOf(r.sector) === group) && `${r.company} ${r.campaign}`.toLowerCase().includes(word));
     list.sort((a, b) => k === 'name' ? a.company.localeCompare(b.company, 'uk') : k === 'diff' ? (b.diff ?? -1) - (a.diff ?? -1) : b.human - a.human);
-    $('count').textContent = list.length ? `Показано кампаній: ${list.length} із ${rows.length}` : 'Нічого не знайдено. Змініть пошук або галузь.';
+    $('count').textContent = list.length ? list.length === rows.length ? '' : `Показано ${list.length} із ${rows.length}` : 'Нічого не знайдено. Змініть пошук або галузь.';
+    $('rows').className = ready ? 'list' : 'list plain';
     $('rows').replaceChildren(...list.map(r => {
       const li = el('li'), name = el('div', undefined, 'name');
       if (ready) { const b = el('button', r.company, 'link'); b.type = 'button'; b.addEventListener('click', () => show(r, b)); name.append(b); } else name.append(el('strong', r.company));
-      name.append(el('div', `${r.campaign} · ${r.sector}`, 'note')); li.append(name);
+      name.append(el('div', r.campaign, 'camp')); li.append(name);
       const sc = el('div', undefined, 'sc');
       if (ready) {
         for (const [t, v] of [['люди', r.human], ['система', typeof r.ai_score === 'number' ? r.ai_score : '—']]) { const s = el('span', t); s.prepend(el('b', String(v))); sc.append(s); }
         sc.append(el('span', r.level.name, `badge ${r.level.color}`));
-      } else sc.append(el('span', 'ще не оцінено'));
+      } else if (/^https:\/\//.test(r.url || '')) { const a = el('a', 'Про кампанію'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', `Про кампанію ${r.company} «${r.campaign}», відкриється в новій вкладці`); sc.append(a); }
       li.append(sc); return li;
     }));
   }
@@ -48,7 +57,7 @@ function start(m, campaigns, ready) {
     $('dTitle').focus({preventScroll: true}); $('detail').scrollIntoView();
   }
   $('close').addEventListener('click', () => { $('detail').hidden = true; if (from?.isConnected) from.focus(); });
-  $('sector').addEventListener('change', draw); $('sort').addEventListener('change', draw); $('find').addEventListener('input', draw); draw();
+  $('sort').addEventListener('change', draw); $('find').addEventListener('input', draw); draw();
 }
 
 function summary(rows) {
