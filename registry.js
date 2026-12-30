@@ -1,4 +1,4 @@
-import {score} from './scoring.js?v=a9e43abf';
+import {score} from './scoring.js?v=d497f53a';
 const $ = id => document.getElementById(id);
 const el = (t, x, cls) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (cls) e.className = cls; return e; };
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(); return r.json(); });
@@ -9,7 +9,7 @@ const GROUPS = [['Магазини', /^(рітейл|e-commerce|дитячі|п�
 const groupOf = s => (GROUPS.find(g => g[1].test(s)) || [OTHER])[0];
 
 try {
-  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=a9e43abf', '/prozorist/data/benchmark.json?v=a9e43abf', '/prozorist/data/campaigns.json?v=a9e43abf'].map(get));
+  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=d497f53a', '/prozorist/data/benchmark.json?v=d497f53a', '/prozorist/data/campaigns.json?v=d497f53a'].map(get));
   start(m, data.campaigns.length ? data.campaigns : plan.campaigns, data.campaigns.length > 0);
 } catch { $('count').textContent = 'Не вдалося завантажити реєстр. Оновіть сторінку.'; }
 $('body').removeAttribute('data-wait');
