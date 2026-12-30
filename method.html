@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Методика — Індекс прозорості</title>
+  <meta name="description" content="Як рахується Індекс прозорості: 15 питань, ваги з опитування споживачів, штрафи, шкала й обмеження.">
+  <meta name="theme-color" content="#0f2a2e">
+  <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Індекс прозорості">
+  <meta property="og:title" content="Методика — Індекс прозорості"><meta property="og:description" content="Як рахується Індекс прозорості: 15 питань, ваги з опитування споживачів, штрафи, шкала й обмеження.">
+  <meta property="og:image" content="https://sazexs888.github.io/prozorist/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/prozorist/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/prozorist/icon-192.png"><link rel="manifest" href="/prozorist/manifest.webmanifest">
+  <link rel="preload" href="/prozorist/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/prozorist/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/prozorist/method.json" as="fetch" crossorigin>
+  <script src="/prozorist/theme.js"></script>
+  <link rel="stylesheet" href="/prozorist/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">До основного вмісту</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/prozorist/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#7fd1b4" stroke-width="4"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#e8b04b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Індекс прозорості</span></a>
+  <nav aria-label="Розділи"><a href="/prozorist/">Аналіз</a><a href="/prozorist/registry">Реєстр</a><a href="/prozorist/method" aria-current="page">Методика</a></nav>
+  <button class="theme" type="button" aria-label="Змінити тему"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+</div></header>
+<main id="main">
+<noscript><p class="wrap" style="padding-top:16px;padding-bottom:16px"><b>Для роботи сайту потрібен JavaScript.</b> Увімкніть його в налаштуваннях браузера.</p></noscript>
+<div class="page-head"><div class="wrap"><h1>Методика: як рахується бал</h1><p class="lead">Індекс прозорості показує, наскільки благодійну діяльність компанії можна перевірити за відкритими джерелами. Ваги визначили самі споживачі в опитуванні 141 людини (Вульчина В., 2026).</p>
+<ul class="toc"><li><a href="#formula">Формула</a></li><li><a href="#questions">15 питань</a></li><li><a href="#flags">Тривожні ознаки</a></li><li><a href="#levels">Шкала</a></li><li><a href="#ai">Онлайн-аналіз</a></li><li><a href="#corrections">Обмеження</a></li></ul></div></div>
+<div class="wrap after-hero" id="body" data-wait>
+  <section class="card" id="formula"><h2>Формула</h2>
+    <p class="formula">ІП = Σ w<sub>i</sub>·K<sub>i</sub> − Σ s<sub>j</sub></p>
+    <p><b>K<sub>i</sub></b> — бал критерію: середнє трьох відповідей (так = 1, частково = 0,5, ні = 0), помножене на 100. <b>w<sub>i</sub></b> — вага критерію: його середня важливість з опитування, поділена на суму всіх. <b>s<sub>j</sub></b> — штраф за тривожну ознаку. Результат завжди від 0 до 100.</p>
+    <p>Якщо немає жодного підтвердженого факту ні про гроші (K1), ні про отримувача (K3), індекс не перевищує <span id="cap">49</span>.</p>
+    <table><thead><tr><th>Критерій</th><th class="n">Важливість, 1–5</th><th class="n">Вага</th></tr></thead><tbody id="w"></tbody></table></section>
+  <section class="card" id="questions"><h2>15 питань</h2><p class="muted">Ті самі питання отримують і онлайн-аналіз, і люди-оцінювачі. «Так» і «частково» зараховуються лише з посиланням на джерело.</p><div id="qs"></div></section>
+  <section class="card" id="flags"><h2>Тривожні ознаки</h2><p class="muted">Штраф — це частка респондентів, яких насторожує ознака, помножена на <span id="pf">25</span> й округлена. Ознака враховується лише з джерелом. Виняток — «не названо суму»: вона випливає з питання 1.</p>
+    <table><thead><tr><th>Ознака</th><th class="n">Частка людей</th><th class="n">Штраф</th></tr></thead><tbody id="f"></tbody></table></section>
+  <section class="card" id="levels"><h2>Шкала</h2><table><thead><tr><th>Рівень</th><th class="n">Бал</th></tr></thead><tbody id="l"></tbody></table></section>
+  <section class="card" id="ai"><h2>Як працює онлайн-аналіз</h2><p class="warn">У цій версії сайту онлайн-аналіз вимкнено: він потребує окремого сервера. Нижче описано, як він працює в повній версії.</p><ol>
+    <li>Модель Gemini шукає в Google сайт компанії, сторінку кампанії, звіти й публікації фонду-отримувача.</li>
+    <li>На кожне з 15 питань вона дає відповідь із дослівною цитатою та посиланням.</li>
+    <li>Сервер зараховує відповідь лише тоді, коли посилання веде на сайт, який справді знайшов пошук, і є цитата. Інакше відповідь стає «ні».</li>
+    <li>Бал рахує формула вище, без участі штучного інтелекту.</li>
+    <li>Після звіту сервер відкриває сторінки-джерела й позначає, чи є на них цитата. Бал від цього не змінюється: деякі сторінки не відкриваються автоматично.</li></ol>
+    <p class="muted">Точність онлайн-аналізу визначають порівнянням з оцінками людей на 40 кампаніях. Результати з’являться на сторінці <a href="/prozorist/registry">«Реєстр»</a> після дослідження.</p></section>
+  <section class="card" id="corrections"><h2>Обмеження і виправлення</h2><ul>
+    <li>Індекс оцінює відкритість інформації на дату перевірки, а не чесність чи наміри компанії.</li>
+    <li>Компанія, яка допомагає без публічних звітів, отримає низький бал або позначку «недостатньо інформації».</li>
+    <li>В опитуванні переважала молодь до 18 років, тому ваги не можна поширювати на всіх споживачів.</li>
+    <li>Онлайн-аналіз може помилятися. Кожну відповідь можна перевірити за посиланням і змінити вручну.</li></ul>
+    <p>Представляєте компанію й бачите неточність? Напишіть про це <a href="https://github.com/Sazexs888/prozorist/issues" target="_blank" rel="noopener noreferrer">у розділі Issues на GitHub</a>, і оцінку буде переглянуто.</p></section>
+</div>
+</main>
+<footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><a href="/prozorist/method#corrections">Знайшли помилку?</a></div></footer>
+<script type="module" src="/prozorist/method.js"></script>
+</body>
+</html>

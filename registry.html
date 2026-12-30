@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реєстр кампаній — Індекс прозорості</title>
+  <meta name="description" content="Благодійні кампанії українських компаній, які двоє людей оцінюють за 15 питаннями, щоб перевірити точність системи.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f2a2e">
+  <meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Індекс прозорості">
+  <meta property="og:title" content="Реєстр кампаній — Індекс прозорості"><meta property="og:description" content="Благодійні кампанії українських компаній, які двоє людей оцінюють за 15 питаннями, щоб перевірити точність системи.">
+  <meta property="og:image" content="https://sazexs888.github.io/prozorist/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/prozorist/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/prozorist/icon-192.png"><link rel="manifest" href="/prozorist/manifest.webmanifest">
+  <link rel="preload" href="/prozorist/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/prozorist/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/prozorist/theme.js"></script>
+  <link rel="stylesheet" href="/prozorist/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">До основного вмісту</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/prozorist/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#7fd1b4" stroke-width="4"/><path d="M10.5 16.5l4 4 7.5-8.5" fill="none" stroke="#e8b04b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Індекс прозорості</span></a>
+  <nav aria-label="Розділи"><a href="/prozorist/">Аналіз</a><a href="/prozorist/registry" aria-current="page">Реєстр</a><a href="/prozorist/method">Методика</a></nav>
+  <button class="theme" type="button" aria-label="Змінити тему"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+</div></header>
+<main id="main">
+<noscript><p class="wrap" style="padding-top:16px;padding-bottom:16px"><b>Для роботи сайту потрібен JavaScript.</b> Увімкніть його в налаштуваннях браузера.</p></noscript>
+<div class="page-head"><div class="wrap"><h1>Реєстр еталонних кампаній</h1><p class="lead">Сорок українських благодійних кампаній, за якими перевіряють точність системи. Кожну незалежно оцінюють двоє людей, а потім їхній бал порівнюють із балом системи.</p></div></div>
+<div class="wrap after-hero" id="body" data-wait>
+  <div class="card" id="empty" hidden><h2>Оцінювання ще не проведено</h2><p>Нижче — перелік кампаній. Бали людей і системи з’являться тут після дослідження.</p></div>
+  <div class="stats" id="stats" hidden></div>
+  <section class="card" id="chartCard" hidden><h2>Люди й система</h2><p class="note">Кожна точка — одна кампанія. Чим ближче вона до пунктиру, тим точніше система повторила оцінку людей.</p><svg class="plot" id="plot" viewBox="0 0 420 400" role="img" aria-label="Діаграма: бал людей і бал системи для кожної кампанії"></svg></section>
+  <section class="card" id="detail" hidden><h2 id="dTitle" tabindex="-1"></h2><p class="muted" id="dMeta"></p><div id="dRows"></div><button class="btn ghost" type="button" id="close" style="margin-top:18px">Закрити</button></section>
+  <section class="card">
+    <div class="filters"><div><label for="find">Пошук</label><input id="find" type="search" placeholder="компанія або кампанія"></div><div><label for="sector">Галузь</label><select id="sector"><option value="">усі</option></select></div><div><label for="sort">Порядок</label><select id="sort"><option value="ip">за балом</option><option value="diff">за розбіжністю</option><option value="name">за назвою</option></select></div></div>
+    <p class="note" role="status" id="count"></p>
+    <ul class="list" id="rows"></ul>
+  </section>
+  <p class="note">Наявність компанії в переліку не є оцінкою її діяльності.</p>
+</div>
+</main>
+<footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><a href="/prozorist/method#corrections">Знайшли помилку?</a></div></footer>
+<script type="module" src="/prozorist/registry.js"></script>
+</body>
+</html>
