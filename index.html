@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://prozorist-api.axonnmt.workers.dev; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Індекс прозорості — перевірка благодійності компаній</title>
@@ -14,9 +14,9 @@
   <meta property="og:image" content="https://sazexs888.github.io/prozorist/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/prozorist/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/prozorist/icon-192.png"><link rel="manifest" href="/prozorist/manifest.webmanifest">
   <link rel="preload" href="/prozorist/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/prozorist/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/prozorist/method.json?v=1a2958d2" as="fetch" crossorigin><link rel="modulepreload" href="/prozorist/app.js?v=1a2958d2"><link rel="modulepreload" href="/prozorist/scoring.js?v=1a2958d2">
-  <script src="/prozorist/theme.js?v=1a2958d2"></script>
-  <link rel="stylesheet" href="/prozorist/styles.css?v=1a2958d2">
+  <link rel="preload" href="/prozorist/method.json?v=f97dce91" as="fetch" crossorigin><link rel="modulepreload" href="/prozorist/app.js?v=f97dce91"><link rel="modulepreload" href="/prozorist/scoring.js?v=f97dce91">
+  <script src="/prozorist/theme.js?v=f97dce91"></script>
+  <link rel="stylesheet" href="/prozorist/styles.css?v=f97dce91">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
@@ -30,7 +30,7 @@
 <div class="hero noprint" id="hero"><div class="wrap grid">
   <div>
     <h1>Наскільки прозора благодійність компанії?</h1>
-    <p class="lead">Введіть назву, дайте відповідь на 15 питань за відкритими джерелами, і сайт порахує Індекс прозорості від 0 до 100. До кожного факту додайте посилання.</p>
+    <p class="lead">Введіть назву, і система знайде відкриті джерела, відповість на 15 питань і порахує Індекс прозорості від 0 до 100. Кожен факт має посилання.</p>
   </div>
   <div class="sample" aria-label="Зразок результату для вигаданої компанії" role="img">
     <div class="cap">Зразок: вигадана компанія</div>
@@ -48,12 +48,12 @@
         <div><label for="site">Сайт компанії</label><input id="site" type="text" maxlength="200" placeholder="example.com" autocomplete="url" inputmode="url"></div>
       </div></details>
     </form>
-    <div class="quick"><button class="link" type="button" id="demo">Подивитися приклад звіту</button><button class="link" type="button" id="manual" hidden>Перевірити</button><button class="link" type="button" id="resume" hidden>Продовжити збережену ручну перевірку</button></div>
+    <div class="quick"><button class="link" type="button" id="demo">Подивитися приклад звіту</button><button class="link" type="button" id="manual">Перевірити вручну, без онлайн-пошуку</button><button class="link" type="button" id="resume" hidden>Продовжити збережену ручну перевірку</button></div>
   </section>
 
   <section class="card noprint" id="progress" hidden>
     <h2>Аналізуємо відкриті джерела</h2>
-    <ol class="steps" id="steps"><li>Шукаємо сторінки в Google</li><li>Відповідаємо на 15 питань</li><li>Перевіряємо посилання</li><li>Рахуємо індекс</li></ol>
+    <ol class="steps" id="steps"><li>Шукаємо сторінки в інтернеті</li><li>Відповідаємо на 15 питань</li><li>Звіряємо цитати зі сторінками</li><li>Рахуємо індекс</li></ol>
     <p class="note" style="margin-top:16px">Зазвичай це триває до двох хвилин. Минуло <span id="elapsed">0</span> с. <button class="link" type="button" id="cancel">Скасувати</button></p>
   </section>
   <p class="skip" role="status" id="live"></p>
@@ -86,7 +86,7 @@
     </div>
     <section class="card">
       <h2>15 питань і знайдені факти</h2>
-      <p class="note noprint">«Так» зараховується лише з джерелом. Оберіть відповідь і додайте посилання: бал перерахується одразу.</p>
+      <p class="note noprint">«Так» зараховується лише з джерелом. Знаєте сторінку, якої не знайшла система? Змініть відповідь і додайте посилання: бал перерахується, а звіт отримає позначку про ручну зміну.</p>
       <div id="answers"></div>
     </section>
     <section class="card"><h2>Тривожні ознаки</h2><p class="note">Кожна ознака зменшує бал. Розмір штрафу визначено за опитуванням споживачів.</p><ul class="checks" id="flags"></ul></section>
@@ -97,25 +97,25 @@
   <div id="about" class="noprint">
     <section class="block"><h2>Як це працює</h2>
       <ol class="tiles">
-        <li><h3>Пошук</h3><p>Відкрийте сайт компанії, звіти, публікації фонду й новини про акцію.</p></li>
-        <li><h3>Відповіді</h3><p>На кожне з 15 питань оберіть «так», «частково» або «ні». Підказка поруч пояснює різницю.</p></li>
-        <li><h3>Перевірка</h3><p>Додайте посилання на джерело. Якщо його немає, сайт нагадає: за методикою відповідь має бути «ні».</p></li>
-        <li><h3>Бал</h3><p>Індекс рахує відкрита формула. Бал змінюється одразу, а звіт можна зберегти у PDF.</p></li>
+        <li><h3>Пошук</h3><p>Система знаходить в інтернеті сайт компанії, звіти, публікації фонду й новини.</p></li>
+        <li><h3>Відповіді</h3><p>Штучний інтелект читає лише ці сторінки й на кожне з 15 питань дає відповідь і дослівну цитату.</p></li>
+        <li><h3>Перевірка</h3><p>Програма звіряє кожну цитату з текстом сторінки. Цитати там немає — відповідь «ні».</p></li>
+        <li><h3>Бал</h3><p>Індекс рахує відкрита формула, а не штучний інтелект. Кожну відповідь можна виправити.</p></li>
       </ol></section>
     <section class="block"><div class="card"><h2>Що важливо для покупців</h2>
       <p class="muted">Ваги критеріїв визначила 141 людина в опитуванні. Чим важливіша ознака для людей, тим більше вона важить у балі.</p>
       <dl class="weights"><div><dt>Фінансова прозорість і звітність</dt><dd class="bar"><i style="width:100%"></i></dd><dd>0,216</dd></div><div><dt>Системність допомоги</dt><dd class="bar"><i style="width:94.3%"></i></dd><dd>0,204</dd></div><div><dt>Незалежне підтвердження</dt><dd class="bar"><i style="width:93.8%"></i></dd><dd>0,202</dd></div><div><dt>Відповідність допомоги профілю бізнесу</dt><dd class="bar"><i style="width:90.4%"></i></dd><dd>0,195</dd></div><div><dt>Співвідношення реклами й допомоги</dt><dd class="bar"><i style="width:84.8%"></i></dd><dd>0,183</dd></div></dl></div></section>
     <section class="block"><div class="card faq"><h2>Часті питання</h2>
       <details><summary>Низький бал означає, що компанія нечесна?</summary><p>Ні. Він означає лише, що у відкритих джерелах не знайдено суму, звіт або підтвердження. Компанія може допомагати й не розповідати про це.</p></details>
-      <details><summary>Чи можна помилитися?</summary><p>Так. Можна не знайти сторінку або неправильно зрозуміти текст. Тому біля кожної відповіді має бути посилання, за яким її перевірить інша людина.</p></details>
-      <details><summary>Де онлайн-аналіз зі штучним інтелектом?</summary><p>У цій версії сайту його немає: він потребує окремого сервера. Тут працюють ручна перевірка, приклад звіту, реєстр кампаній і методика.</p></details>
-      
-      <details><summary>Що зберігається?</summary><p>Ваші відповіді зберігаються лише у вашому браузері, на сервер вони не надсилаються. Сайт розміщено на GitHub Pages, тому GitHub, як і будь-який хостинг, бачить мережеву адресу відвідувача. Реєстрації й реклами немає.</p></details>
+      <details><summary>Чи може система помилитися?</summary><p>Так. Вона може не знайти сторінку або неправильно зрозуміти текст. Тому біля кожної відповіді є цитата й посилання: перевірте їх самі.</p></details>
+      <details><summary>Чим це краще, ніж запитати чат-бота?</summary><p>Чат-бот може навести посилання, яке не підтверджує сказаного. Тут програма сама звіряє кожну цитату з текстом сторінки й відкидає відповідь, якщо цитати там немає.</p></details>
+      <details><summary>Чому немає бала?</summary><p>Якщо перевірюваної інформації замало, система чесно пише «Недостатньо публічної інформації» замість низького бала.</p></details>
+      <details><summary>Що зберігається?</summary><p>Готовий звіт — до 7 днів, щоб не шукати те саме двічі. Мережеву адресу сервер пам’ятає до 26 годин, лише щоб рахувати ліміт перевірок. Назву компанії отримують сервіс пошуку Tavily і Google (Gemini), щоб знайти й прочитати джерела. Сайт розміщено на GitHub Pages, тому GitHub теж бачить мережеву адресу. Реєстрації й реклами немає.</p></details>
     </div></section>
   </div>
 </div>
 </main>
 <footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><a href="/prozorist/method#corrections">Знайшли помилку?</a></div></footer>
-<script type="module" src="/prozorist/app.js?v=1a2958d2"></script>
+<script type="module" src="/prozorist/app.js?v=f97dce91"></script>
 </body>
 </html>

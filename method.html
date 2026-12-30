@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://prozorist-api.axonnmt.workers.dev; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Методика — Індекс прозорості</title>
@@ -14,9 +14,9 @@
   <meta property="og:image" content="https://sazexs888.github.io/prozorist/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/prozorist/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/prozorist/icon-192.png"><link rel="manifest" href="/prozorist/manifest.webmanifest">
   <link rel="preload" href="/prozorist/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/prozorist/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/prozorist/method.json?v=1a2958d2" as="fetch" crossorigin>
-  <script src="/prozorist/theme.js?v=1a2958d2"></script>
-  <link rel="stylesheet" href="/prozorist/styles.css?v=1a2958d2">
+  <link rel="preload" href="/prozorist/method.json?v=f97dce91" as="fetch" crossorigin>
+  <script src="/prozorist/theme.js?v=f97dce91"></script>
+  <link rel="stylesheet" href="/prozorist/styles.css?v=f97dce91">
 </head>
 <body>
 <a class="skip" href="#main">До основного вмісту</a>
@@ -39,12 +39,11 @@
   <section class="card" id="flags"><h2>Тривожні ознаки</h2><p class="muted">Штраф — це частка респондентів, яких насторожує ознака, помножена на <span id="pf">25</span> й округлена. Ознака враховується лише з джерелом. Виняток — «не названо суму»: вона випливає з питання 1.</p>
     <table><thead><tr><th>Ознака</th><th class="n">Частка людей</th><th class="n">Штраф</th></tr></thead><tbody id="f"></tbody></table></section>
   <section class="card" id="levels"><h2>Шкала</h2><table><thead><tr><th>Рівень</th><th class="n">Бал</th></tr></thead><tbody id="l"></tbody></table></section>
-  <section class="card" id="ai"><h2>Як працює онлайн-аналіз</h2><p class="warn">У цій версії сайту онлайн-аналіз вимкнено: він потребує окремого сервера. Нижче описано, як він працює в повній версії.</p><ol>
-    <li>Модель Gemini шукає в Google сайт компанії, сторінку кампанії, звіти й публікації фонду-отримувача.</li>
-    <li>На кожне з 15 питань вона дає відповідь із дослівною цитатою та посиланням.</li>
-    <li>Сервер зараховує відповідь лише тоді, коли посилання веде на сайт, який справді знайшов пошук, і є цитата. Інакше відповідь стає «ні».</li>
-    <li>Бал рахує формула вище, без участі штучного інтелекту.</li>
-    <li>Після звіту сервер відкриває сторінки-джерела й позначає, чи є на них цитата. Бал від цього не змінюється: деякі сторінки не відкриваються автоматично.</li></ol>
+  <section class="card" id="ai"><h2>Як працює онлайн-аналіз</h2><ol>
+    <li>Пошук Tavily знаходить сайт компанії, сторінку кампанії, звіти, новини й публікації фонду-отримувача: 4–5 різних запитів, до 14 сторінок.</li>
+    <li>Модель Gemini читає лише тексти цих сторінок і на кожне з 15 питань дає відповідь, дослівну цитату й номер джерела.</li>
+    <li>Програма звіряє цитату з текстом сторінки. Якщо збігається менше ніж 80 % фрагментів по три слова, відповідь стає «ні».</li>
+    <li>Бал рахує формула вище, без участі штучного інтелекту.</li></ol>
     <p class="muted">Точність онлайн-аналізу визначають порівнянням з оцінками людей на 40 кампаніях. Результати з’являться на сторінці <a href="/prozorist/registry">«Реєстр»</a> після дослідження.</p></section>
   <section class="card" id="corrections"><h2>Обмеження і виправлення</h2><ul>
     <li>Індекс оцінює відкритість інформації на дату перевірки, а не чесність чи наміри компанії.</li>
@@ -55,6 +54,6 @@
 </div>
 </main>
 <footer><div class="wrap"><span>Навчальний дослідницький проєкт МАН. Оцінюється відкритість інформації, а не чесність компаній.</span><a href="/prozorist/method#corrections">Знайшли помилку?</a></div></footer>
-<script type="module" src="/prozorist/method.js?v=1a2958d2"></script>
+<script type="module" src="/prozorist/method.js?v=f97dce91"></script>
 </body>
 </html>

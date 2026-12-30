@@ -1,4 +1,4 @@
-import {score, explain} from './scoring.js?v=1a2958d2';
+import {score, explain} from './scoring.js?v=f97dce91';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -12,7 +12,7 @@ const VALUES = ['так', 'частково', 'ні'], DRAFT = 'manual-draft';
 // Що шукати для кожного питання, якщо людина відповідає сама.
 const SEARCH = {1: 'благодійна акція сума млн грн', 2: 'звіт про використання коштів благодійність', 3: 'звіт благодійна акція сума отримувач', 4: 'благодійна акція триває', 5: 'благодійна програма компанії', 6: 'благодійність 2024 2025 2026', 7: 'благодійний фонд отримувач', 8: 'благодійний фонд подяка партнеру', 9: 'благодійний фонд ЄДРПОУ', 10: 'соціальна відповідальність допомога', 11: 'передала обладнання послуги допомога', 12: 'чому підтримуємо благодійний фонд', 13: 'результати благодійної акції', 14: 'на зібрані кошти придбали передали', 15: 'підсумки благодійної акції'};
 
-const method = await fetch('/prozorist/method.json?v=1a2958d2').then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(() => null);
+const method = await fetch('/prozorist/method.json?v=f97dce91').then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(() => null);
 
 /** {mode: 'online' | 'manual' | 'demo', report, answers, original, flags, originalFlags, evidence, quotes, input} */
 let state = null;
@@ -48,7 +48,7 @@ async function runOnline(evt) {
   tick(); mine.timer = setInterval(tick, 1000);
   let data;
   try {
-    const res = await post('/api/analyze', input, AbortSignal.any ? AbortSignal.any([mine.abort.signal, AbortSignal.timeout(240000)]) : mine.abort.signal);
+    const res = await post('https://prozorist-api.axonnmt.workers.dev/api/analyze', input, AbortSignal.any ? AbortSignal.any([mine.abort.signal, AbortSignal.timeout(240000)]) : mine.abort.signal);
     data = await res.json().catch(() => ({message: 'Сервер повернув некоректну відповідь. Спробуйте ще раз.'}));
   } catch { data = {message: navigator.onLine === false ? 'Немає інтернету. Перевірте з’єднання.' : 'Сервер аналізу не відповів. Спробуйте ще раз.'}; }
   if (job !== mine) return; // тим часом людина почала щось інше
@@ -69,17 +69,17 @@ function openReport(data, input, mode = 'online') {
   }
 }
 
-/** Після звіту сервер відкриває сторінки-джерела й дивиться, чи є там цитати. Бал від цього не змінюється. */
+/** Якщо цитату ще не звірено під час аналізу, сервер відкриває сторінки-джерела й дивиться, чи є там цитати. Бал від цього не змінюється. */
 async function checkQuotes(current) {
   const byPage = new Map();
-  for (const a of current.report.answers) if (a.quote && a.url && !byPage.has(a.url)) byPage.set(a.url, a.q);
+  for (const a of current.report.answers) if (a.quote && a.url && !current.quotes[a.q] && !byPage.has(a.url)) byPage.set(a.url, a.q);
   const queue = [...byPage.values()];
   const worker = async () => {
     for (let q; (q = queue.shift()) !== undefined;) {
       for (const wait of [0, 61000]) { // щойно збережений звіт може з’явитися у сховищі не одразу
         if (wait) await new Promise(r => setTimeout(r, wait));
         if (state !== current) return;
-        const data = await post('/api/quotes', {...current.input, q}).then(r => r.json()).catch(() => null);
+        const data = await post('https://prozorist-api.axonnmt.workers.dev/api/quotes', {...current.input, q}).then(r => r.json()).catch(() => null);
         if (state !== current) return;
         if (data?.status === 'ok') { Object.assign(current.quotes, data.results); showQuoteMarks(); }
         if (data?.status !== 'no_report') break;
@@ -227,14 +227,14 @@ async function share() {
 
 async function showDemo() {
   stopJob();
-  const data = await fetch('/prozorist/data/example.json?v=1a2958d2').then(r => r.json()).catch(() => null);
+  const data = await fetch('/prozorist/data/example.json?v=f97dce91').then(r => r.json()).catch(() => null);
   if (data) openReport(data, {}, 'demo'); else showMessage('Приклад не завантажився. Оновіть сторінку.', 'err', false);
 }
 
 // ---------- початок ----------
 if (!method) showMessage('Не вдалося завантажити методику. Оновіть сторінку.', 'err', false);
 else {
-  $('form').addEventListener('submit', e => { e.preventDefault(); if (formInput().company.length < 2) $('company').focus(); else startManual(); });
+  $('form').addEventListener('submit', runOnline);
   $('manual').addEventListener('click', startManual);
   $('demo').addEventListener('click', showDemo);
   $('cancel').addEventListener('click', () => { stopJob(); $('about').hidden = false; $('company').focus(); });
@@ -248,6 +248,11 @@ else {
   if (company) {
     for (const k of ['company', 'campaign', 'site']) $(k).value = (q.get(k) || '').slice(0, $(k).maxLength);
     if ($('campaign').value || $('site').value) $('more').open = true;
+    const input = formInput(), data = await post('https://prozorist-api.axonnmt.workers.dev/api/analyze', {...input, cachedOnly: true}).then(r => r.json()).catch(() => null);
+    if (!job && !state) {
+      if (data?.answers) openReport(data, input);
+      else showMessage('Збереженого звіту вже немає: він живе 7 днів. Натисніть «Перевірити», щоб зробити новий.', 'info', false);
+    }
   }
 }
 document.documentElement.dataset.ready = '1';
