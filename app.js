@@ -9,6 +9,8 @@ const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
 const today = () => new Intl.DateTimeFormat('sv-SE').format(new Date());
 const showDate = iso => /^\d{4}-\d\d-\d\d$/.test(iso || '') ? iso.split('-').reverse().join('.') : iso || '';
 const VALUES = ['так', 'частково', 'ні'], DRAFT = 'manual-draft';
+// Що шукати для кожного питання, якщо людина відповідає сама.
+const SEARCH = {1: 'благодійна акція сума млн грн', 2: 'звіт про використання коштів благодійність', 3: 'звіт благодійна акція сума отримувач', 4: 'благодійна акція триває', 5: 'благодійна програма компанії', 6: 'благодійність 2024 2025 2026', 7: 'благодійний фонд отримувач', 8: 'благодійний фонд подяка партнеру', 9: 'благодійний фонд ЄДРПОУ', 10: 'соціальна відповідальність допомога', 11: 'передала обладнання послуги допомога', 12: 'чому підтримуємо благодійний фонд', 13: 'результати благодійної акції', 14: 'на зібрані кошти придбали передали', 15: 'підсумки благодійної акції'};
 
 const method = await fetch('/prozorist/method.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(() => null);
 
@@ -62,7 +64,7 @@ function openReport(data, input, mode = 'online') {
   showReport();
   if (mode === 'online') {
     const q = new URLSearchParams(Object.entries(input).filter(([, v]) => v));
-    history.replaceState(null, '', `/?${q}`);
+    history.replaceState(null, '', `/prozorist/?${q}`);
     void checkQuotes(state);
   }
 }
@@ -131,22 +133,24 @@ function render() {
   const rep = state.report, changed = edited();
   const insufficient = rep.status === 'insufficient_data' && !changed;
   const flags = {...state.flags, no_amount: state.answers[1] === 'ні'};
-  const result = score(method, state.answers, flags), lvl = insufficient ? method.levels.at(-1) : result.level;
+  const blank = state.mode === 'manual' && !changed; // ручну перевірку щойно відкрито: нуль тут означав би оцінку, якої ще немає
+  const result = score(method, state.answers, flags), lvl = insufficient || blank ? method.levels.at(-1) : result.level;
 
   $('report').hidden = false;
-  $('scoreNum').textContent = insufficient ? '—' : result.score;
-  $('scoreOf').textContent = insufficient ? 'немає бала' : 'зі 100';
-  $('scoreBox').className = `ring ${lvl.color}`; $('scoreBox').style.setProperty('--p', insufficient ? 0 : result.score / 100);
-  $('levelBadge').textContent = lvl.name; $('levelBadge').className = `badge ${lvl.color}`;
+  $('scoreNum').textContent = insufficient || blank ? '—' : result.score;
+  $('scoreOf').textContent = insufficient || blank ? 'немає бала' : 'зі 100';
+  $('scoreBox').className = `ring ${lvl.color}`; $('scoreBox').style.setProperty('--p', insufficient || blank ? 0 : result.score / 100);
+  $('levelBadge').textContent = blank ? 'Ще не оцінено' : lvl.name; $('levelBadge').className = `badge ${lvl.color}`;
   $('repTitle').textContent = rep.company_identified || rep.company;
   const campaign = rep.campaign_analyzed || rep.campaign;
   $('repMeta').textContent = [campaign && `Кампанія: ${campaign}`, `Перевірено ${showDate(rep.checked_at)}`,
     {manual: 'Ручна перевірка', demo: 'Вигаданий приклад', online: rep.cached ? 'Збережений звіт' : 'Онлайн-аналіз'}[state.mode]].filter(Boolean).join(' · ');
-  $('repSummary').textContent = insufficient ? 'У відкритих джерелах замало перевірюваної інформації про благодійність цієї компанії, тому бала немає. Це не означає, що компанія не допомагає: лише що це не можна перевірити публічно.' : rep.summary || '';
+  $('repSummary').textContent = insufficient ? 'У відкритих джерелах замало перевірюваної інформації про благодійність цієї компанії, тому бала немає. Це не означає, що компанія не допомагає: лише що це не можна перевірити публічно.'
+    : blank ? 'Дайте відповіді на питання нижче. Біля кожного є кнопка пошуку в Google: знайдіть сторінку, оберіть відповідь і вставте посилання.' : rep.summary || '';
   $('repSummary').hidden = !$('repSummary').textContent;
   $('editedNote').hidden = !changed || state.mode === 'manual';
-  $('cappedNote').hidden = insufficient || !result.capped;
-  $('why').hidden = insufficient;
+  $('cappedNote').hidden = insufficient || blank || !result.capped;
+  $('why').hidden = insufficient || blank;
 
   $('bars').replaceChildren(...result.criteria.map(c => {
     const row = el('div', undefined, 'bar-row'), head = el('div'), bar = el('div', undefined, 'bar'), fill = el('i');
@@ -189,7 +193,11 @@ function questionRow(q) {
   if (web(ev.url)) { const p = el('p'); p.append(link(ev.url, ev.site || hostOf(ev.url))); box.append(p); }
   if (ev.quote && ev.url) { const mark = el('p', '', 'mark'); mark.dataset.quote = q.id; mark.hidden = true; box.append(mark); }
   if (ev.note) box.append(el('p', ev.note, 'note'));
-  if (state.mode === 'manual') { const p = el('p', '', 'note'); p.append(el('b', 'Так: '), `${q.yes} `, el('b', 'Частково: '), q.partial); box.append(p); }
+  if (state.mode === 'manual') {
+    const p = el('p', '', 'note'); p.append(el('b', 'Так: '), `${q.yes} `, el('b', 'Частково: '), q.partial); box.append(p);
+    const words = [state.input?.company, state.input?.campaign, SEARCH[q.id]].filter(Boolean).join(' '), s = el('p');
+    s.append(link(`https://www.google.com/search?q=${encodeURIComponent(words)}`, 'Шукати в Google')); box.append(s);
+  }
   if ((state.mode === 'manual' && value !== 'ні') || isEdited) {
     const inp = el('input'); inp.type = 'url'; inp.id = `src-${q.id}`; inp.placeholder = 'https:// — посилання на джерело'; inp.value = ev.userUrl || ''; inp.setAttribute('aria-label', `Посилання на джерело для питання ${q.id}`);
     inp.addEventListener('input', () => { state.evidence[q.id] = {...state.evidence[q.id], userUrl: inp.value}; showUnsourced(); saveDraft(); });
