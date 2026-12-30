@@ -1,4 +1,11 @@
 // Світла чи темна тема: вибір людини, а якщо його немає — налаштування пристрою. Підключено в <head>, щоб сторінка не блимала.
+if (window.self !== window.top) {
+  document.documentElement.hidden = true;
+  addEventListener('DOMContentLoaded', () => {
+    const a = document.createElement('a'); a.href = 'https://sazexs888.github.io/prozorist/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Відкрити «Індекс прозорості» на офіційній сторінці';
+    document.body.replaceChildren(a); document.documentElement.hidden = false;
+  });
+}
 (() => {
   const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
   let saved = null; try { saved = localStorage.getItem('theme'); } catch { /* приватний режим */ }
