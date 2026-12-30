@@ -1,0 +1,6 @@
+{
+  "format": "prozorist-benchmark",
+  "version": 1,
+  "note": "Еталон: кампанії, оцінені двома людьми вручну за протоколом (research/ПРОТОКОЛ_ОЦІНЮВАННЯ.md). Заповнюється скриптом research/build_benchmark.py з таблиці оцінювачів. Не редагувати вручну.",
+  "campaigns": []
+}
