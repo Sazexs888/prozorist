@@ -1,4 +1,4 @@
-import {score, explain} from './scoring.js?v=f97dce91';
+import {score, explain} from './scoring.js?v=ab4bbdca';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -12,7 +12,7 @@ const VALUES = ['так', 'частково', 'ні'], DRAFT = 'manual-draft';
 // Що шукати для кожного питання, якщо людина відповідає сама.
 const SEARCH = {1: 'благодійна акція сума млн грн', 2: 'звіт про використання коштів благодійність', 3: 'звіт благодійна акція сума отримувач', 4: 'благодійна акція триває', 5: 'благодійна програма компанії', 6: 'благодійність 2024 2025 2026', 7: 'благодійний фонд отримувач', 8: 'благодійний фонд подяка партнеру', 9: 'благодійний фонд ЄДРПОУ', 10: 'соціальна відповідальність допомога', 11: 'передала обладнання послуги допомога', 12: 'чому підтримуємо благодійний фонд', 13: 'результати благодійної акції', 14: 'на зібрані кошти придбали передали', 15: 'підсумки благодійної акції'};
 
-const method = await fetch('/prozorist/method.json?v=f97dce91').then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(() => null);
+const method = await fetch('/prozorist/method.json?v=ab4bbdca').then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(() => null);
 
 /** {mode: 'online' | 'manual' | 'demo', report, answers, original, flags, originalFlags, evidence, quotes, input} */
 let state = null;
@@ -42,7 +42,7 @@ async function runOnline(evt) {
   $('progress').hidden = false; $('go').disabled = true; $('about').hidden = true; $('live').textContent = 'Аналіз почався'; $('progress').scrollIntoView({block: 'center'});
   const tick = () => {
     const s = Math.round((Date.now() - started) / 1000); $('elapsed').textContent = s;
-    const active = s < 15 ? 0 : s < 35 ? 1 : 2; // приблизно: сервер не повідомляє про проміжні кроки
+    const active = s < 4 ? 0 : s < 14 ? 1 : 2; // приблизно: сервер не повідомляє про проміжні кроки
     [...$('steps').children].forEach((li, i) => { li.className = i < active ? 'done' : i === active ? 'active' : ''; });
   };
   tick(); mine.timer = setInterval(tick, 1000);
@@ -227,7 +227,7 @@ async function share() {
 
 async function showDemo() {
   stopJob();
-  const data = await fetch('/prozorist/data/example.json?v=f97dce91').then(r => r.json()).catch(() => null);
+  const data = await fetch('/prozorist/data/example.json?v=ab4bbdca').then(r => r.json()).catch(() => null);
   if (data) openReport(data, {}, 'demo'); else showMessage('Приклад не завантажився. Оновіть сторінку.', 'err', false);
 }
 

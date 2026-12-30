@@ -1,2 +1,2 @@
-{"name": "Індекс прозорості", "short_name": "Прозорість", "description": "Перевірка благодійності компаній за відкритими джерелами", "lang": "uk", "start_url": "/prozorist/", "display": "standalone", "background_color": "#f6f4ee", "theme_color": "#0f2a2e",
+{"name": "Індекс прозорості", "short_name": "Прозорість", "description": "Перевірка благодійності компаній за відкритими джерелами", "lang": "uk", "start_url": "/prozorist/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#eaf1fa",
  "icons": [{"src": "/prozorist/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/prozorist/icon-512.png", "sizes": "512x512", "type": "image/png"}]}

@@ -1,11 +1,11 @@
-import {score} from './scoring.js?v=f97dce91';
+import {score} from './scoring.js?v=ab4bbdca';
 const $ = id => document.getElementById(id);
 const el = (t, x, cls) => { const e = document.createElement(t); if (x !== undefined) e.textContent = x; if (cls) e.className = cls; return e; };
 const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(); return r.json(); });
 const num = x => x.toFixed(1).replace('.', ',');
 
 try {
-  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=f97dce91', '/prozorist/data/benchmark.json?v=f97dce91', '/prozorist/data/campaigns.json?v=f97dce91'].map(get));
+  const [m, data, plan] = await Promise.all(['/prozorist/method.json?v=ab4bbdca', '/prozorist/data/benchmark.json?v=ab4bbdca', '/prozorist/data/campaigns.json?v=ab4bbdca'].map(get));
   start(m, data.campaigns.length ? data.campaigns : plan.campaigns, data.campaigns.length > 0);
 } catch { $('count').textContent = 'Не вдалося завантажити реєстр. Оновіть сторінку.'; }
 $('body').removeAttribute('data-wait');
